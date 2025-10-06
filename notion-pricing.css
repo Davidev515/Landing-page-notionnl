@@ -1,0 +1,639 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #F5F5F5;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Background Texture */
+.background-texture {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #F5F5F5;
+    z-index: -1;
+}
+
+.background-texture::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(circle, rgba(0, 0, 0, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+    opacity: 0.3;
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Pricing Header */
+.pricing-header {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.pricing-headline {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #333;
+    line-height: 1.2;
+    position: relative;
+}
+
+.pricing-headline::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, #1976D2, #42A5F5);
+    border-radius: 2px;
+}
+
+/* Pricing Plans */
+.pricing-plans {
+    margin-bottom: 100px;
+}
+
+.plans-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.pricing-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: translateY(30px);
+    position: relative;
+    overflow: hidden;
+}
+
+.pricing-card.animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.pricing-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+}
+
+/* Card Images */
+.card-image {
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #F8F9FA;
+    border-radius: 20px 20px 0 0;
+}
+
+/* Laptop Mockup */
+.laptop-mockup {
+    width: 200px;
+    height: 130px;
+    background: #E0E0E0;
+    border-radius: 15px 15px 0 0;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    transform: perspective(1000px) rotateY(-10deg) rotateX(5deg);
+}
+
+.laptop-screen {
+    width: 100%;
+    height: 85%;
+    background: #F8F9FA;
+    border-radius: 10px 10px 0 0;
+    padding: 15px;
+    position: relative;
+}
+
+.screen-content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.notion-interface {
+    height: 100%;
+    background: #F8F9FA;
+    border-radius: 8px;
+    padding: 10px;
+    position: relative;
+}
+
+.interface-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #E0E0E0;
+}
+
+.notion-logo {
+    font-size: 1.2rem;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.interface-header h3 {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #333;
+}
+
+.interface-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+}
+
+.grid-item {
+    background: #1976D2;
+    color: white;
+    padding: 6px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* Devices Mockup */
+.devices-mockup {
+    position: relative;
+    width: 250px;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.laptop-device {
+    width: 120px;
+    height: 80px;
+    background: #E0E0E0;
+    border-radius: 10px 10px 0 0;
+    position: relative;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    transform: perspective(1000px) rotateY(-15deg) rotateX(5deg);
+}
+
+.tablet-device {
+    width: 60px;
+    height: 80px;
+    background: #333;
+    border-radius: 8px;
+    position: relative;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    transform: perspective(1000px) rotateY(10deg) rotateX(-5deg);
+}
+
+.phone-device {
+    width: 30px;
+    height: 50px;
+    background: #333;
+    border-radius: 6px;
+    position: relative;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    transform: perspective(1000px) rotateY(15deg) rotateX(-5deg);
+}
+
+.device-screen {
+    width: 100%;
+    height: 100%;
+    background: #F8F9FA;
+    border-radius: 8px;
+    padding: 8px;
+    position: relative;
+}
+
+/* Card Headers */
+.card-header {
+    padding: 20px 30px;
+    color: white;
+    font-weight: 800;
+    font-size: 1.2rem;
+    text-align: center;
+}
+
+.start-header {
+    background: linear-gradient(135deg, #1976D2, #1565C0);
+}
+
+.full-header {
+    background: linear-gradient(135deg, #42A5F5, #1976D2);
+}
+
+/* Card Pricing */
+.card-pricing {
+    padding: 30px;
+    text-align: center;
+    background: white;
+}
+
+.pricing-text {
+    font-size: 1rem;
+    color: #333;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.price {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #1976D2;
+    margin-bottom: 10px;
+}
+
+.cash-price {
+    font-size: 0.9rem;
+    color: #666;
+    font-weight: 500;
+}
+
+/* Card Features */
+.card-features {
+    padding: 0 30px 30px;
+    background: white;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.feature-icon {
+    width: 24px;
+    height: 24px;
+    background: #E0E0E0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #333;
+    flex-shrink: 0;
+}
+
+.feature-item span {
+    font-size: 0.95rem;
+    color: #333;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+/* CTA Buttons */
+.cta-button {
+    width: 100%;
+    padding: 18px 30px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    margin: 0 30px 30px;
+}
+
+.start-button {
+    background: linear-gradient(135deg, #1976D2, #1565C0);
+    color: white;
+    box-shadow: 0 8px 25px rgba(25, 118, 210, 0.3);
+}
+
+.full-button {
+    background: linear-gradient(135deg, #42A5F5, #1976D2);
+    color: white;
+    box-shadow: 0 8px 25px rgba(66, 165, 245, 0.3);
+}
+
+.cta-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.cta-button:hover::before {
+    left: 100%;
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(25, 118, 210, 0.4);
+}
+
+.cta-button:active {
+    transform: translateY(-1px);
+}
+
+/* Guarantees Section */
+.guarantees-section {
+    margin-top: 80px;
+}
+
+.guarantees-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.guarantee-item {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: translateY(30px);
+    position: relative;
+    overflow: hidden;
+}
+
+.guarantee-item.animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.guarantee-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.guarantee-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #1976D2, #42A5F5);
+}
+
+.guarantee-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.guarantee-icon.payment {
+    background: linear-gradient(135deg, #1976D2, #1565C0);
+}
+
+.guarantee-icon.access {
+    background: linear-gradient(135deg, #1976D2, #1565C0);
+}
+
+.guarantee-icon.guarantee {
+    background: linear-gradient(135deg, #4CAF50, #45A049);
+}
+
+.guarantee-item:hover .guarantee-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.icon-content {
+    font-size: 2rem;
+    color: white;
+    font-weight: 800;
+}
+
+.guarantee-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.guarantee-description {
+    font-size: 1rem;
+    color: #666;
+    line-height: 1.5;
+}
+
+/* Loading Overlay */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #F5F5F5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease;
+}
+
+.loading-spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid #E0E0E0;
+    border-top: 4px solid #1976D2;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 60px 15px;
+    }
+    
+    .pricing-headline {
+        font-size: 2rem;
+    }
+    
+    .plans-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .pricing-card {
+        max-width: 400px;
+        margin: 0 auto;
+    }
+    
+    .card-image {
+        padding: 20px;
+    }
+    
+    .laptop-mockup {
+        width: 180px;
+        height: 120px;
+    }
+    
+    .devices-mockup {
+        width: 200px;
+        height: 120px;
+    }
+    
+    .laptop-device {
+        width: 100px;
+        height: 70px;
+    }
+    
+    .tablet-device {
+        width: 50px;
+        height: 70px;
+    }
+    
+    .phone-device {
+        width: 25px;
+        height: 40px;
+    }
+    
+    .features-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .guarantees-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .guarantee-item {
+        padding: 30px 20px;
+    }
+    
+    .guarantee-icon {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .icon-content {
+        font-size: 1.5rem;
+    }
+    
+    .guarantee-title {
+        font-size: 1.1rem;
+    }
+    
+    .guarantee-description {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .pricing-headline {
+        font-size: 1.8rem;
+    }
+    
+    .card-pricing {
+        padding: 20px;
+    }
+    
+    .price {
+        font-size: 2rem;
+    }
+    
+    .card-features {
+        padding: 0 20px 20px;
+    }
+    
+    .cta-button {
+        margin: 0 20px 20px;
+        padding: 15px 20px;
+        font-size: 1rem;
+    }
+    
+    .feature-item {
+        gap: 10px;
+        margin-bottom: 12px;
+    }
+    
+    .feature-icon {
+        width: 20px;
+        height: 20px;
+        font-size: 0.7rem;
+    }
+    
+    .feature-item span {
+        font-size: 0.9rem;
+    }
+    
+    .guarantee-item {
+        padding: 25px 15px;
+    }
+    
+    .guarantee-icon {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .icon-content {
+        font-size: 1.2rem;
+    }
+    
+    .guarantee-title {
+        font-size: 1rem;
+    }
+    
+    .guarantee-description {
+        font-size: 0.85rem;
+    }
+}

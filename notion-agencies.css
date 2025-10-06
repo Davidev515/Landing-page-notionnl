@@ -1,0 +1,511 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Background Gradient */
+.background-gradient {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+    z-index: -1;
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Question Section */
+.question-section {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.main-question {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #333;
+    line-height: 1.2;
+}
+
+.highlight {
+    background: linear-gradient(135deg, #64B5F6, #42A5F5);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 25px;
+    display: inline-block;
+    margin: 0 10px;
+    font-weight: 800;
+    box-shadow: 0 4px 15px rgba(100, 181, 246, 0.3);
+}
+
+/* Central Section */
+.central-section {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 500px;
+    margin: 80px 0;
+}
+
+/* Central Circle */
+.central-circle {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(135deg, #E3F2FD, #BBDEFB);
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+}
+
+/* 3D Notion Logo */
+.notion-logo-3d {
+    margin-bottom: 20px;
+}
+
+.notion-cube {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    transform-style: preserve-3d;
+    animation: rotate3d 10s linear infinite;
+}
+
+.cube-face {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 800;
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.cube-face.front {
+    background: #424242;
+    transform: translateZ(30px);
+}
+
+.cube-face.back {
+    background: #616161;
+    transform: rotateY(180deg) translateZ(30px);
+}
+
+.cube-face.right {
+    background: #757575;
+    transform: rotateY(90deg) translateZ(30px);
+}
+
+.cube-face.left {
+    background: #9E9E9E;
+    transform: rotateY(-90deg) translateZ(30px);
+}
+
+.cube-face.top {
+    background: #BDBDBD;
+    transform: rotateX(90deg) translateZ(30px);
+}
+
+.cube-face.bottom {
+    background: #E0E0E0;
+    transform: rotateX(-90deg) translateZ(30px);
+}
+
+@keyframes rotate3d {
+    0% { transform: rotateX(0deg) rotateY(0deg); }
+    100% { transform: rotateX(360deg) rotateY(360deg); }
+}
+
+/* Product Name */
+.product-name {
+    text-align: center;
+    color: #333;
+}
+
+.notion-text {
+    font-size: 1.8rem;
+    font-weight: 800;
+    display: block;
+    margin-bottom: 5px;
+    position: relative;
+}
+
+.globe-icon {
+    position: absolute;
+    top: -5px;
+    right: -25px;
+    font-size: 1.2rem;
+}
+
+.para-text {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #666;
+    margin-bottom: 2px;
+}
+
+.agencies-text {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #1976D2;
+}
+
+/* Benefits Container */
+.benefits-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.benefits-left,
+.benefits-right {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.benefits-left {
+    left: 0;
+    align-items: flex-end;
+    text-align: right;
+}
+
+.benefits-right {
+    right: 0;
+    align-items: flex-start;
+    text-align: left;
+}
+
+/* Benefit Points */
+.benefit-point {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    max-width: 280px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+    pointer-events: auto;
+    position: relative;
+}
+
+.benefit-point::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #64B5F6, #42A5F5);
+    transition: width 0.6s ease;
+}
+
+.benefits-left .benefit-point::before {
+    right: -20px;
+    transform: translateY(-50%);
+}
+
+.benefits-right .benefit-point::before {
+    left: -20px;
+    transform: translateY(-50%);
+}
+
+.benefit-point:hover::before {
+    width: 20px;
+}
+
+.benefit-point.animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.benefit-icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.benefit-text {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #333;
+    line-height: 1.4;
+}
+
+/* CTA Section */
+.cta-section {
+    text-align: center;
+    margin-top: 80px;
+}
+
+.cta-button {
+    background: linear-gradient(135deg, #1976D2, #1565C0);
+    color: white;
+    border: none;
+    padding: 20px 50px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(25, 118, 210, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.cta-button:hover::before {
+    left: 100%;
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(25, 118, 210, 0.4);
+    background: linear-gradient(135deg, #1565C0, #0D47A1);
+}
+
+.cta-button:active {
+    transform: translateY(-1px);
+}
+
+.video-instruction {
+    font-size: 1rem;
+    color: #666;
+    font-weight: 500;
+    margin-top: 15px;
+}
+
+/* Loading Overlay */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease;
+}
+
+.loading-spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid #E3F2FD;
+    border-top: 4px solid #1976D2;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px 15px;
+    }
+    
+    .main-question {
+        font-size: 1.8rem;
+    }
+    
+    .highlight {
+        padding: 6px 15px;
+        font-size: 0.9rem;
+        margin: 5px;
+    }
+    
+    .central-circle {
+        width: 250px;
+        height: 250px;
+    }
+    
+    .notion-cube {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .cube-face {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+    
+    .cube-face.front {
+        transform: translateZ(25px);
+    }
+    
+    .cube-face.back {
+        transform: rotateY(180deg) translateZ(25px);
+    }
+    
+    .cube-face.right {
+        transform: rotateY(90deg) translateZ(25px);
+    }
+    
+    .cube-face.left {
+        transform: rotateY(-90deg) translateZ(25px);
+    }
+    
+    .cube-face.top {
+        transform: rotateX(90deg) translateZ(25px);
+    }
+    
+    .cube-face.bottom {
+        transform: rotateX(-90deg) translateZ(25px);
+    }
+    
+    .notion-text {
+        font-size: 1.4rem;
+    }
+    
+    .agencies-text {
+        font-size: 1.1rem;
+    }
+    
+    .benefits-left,
+    .benefits-right {
+        position: static;
+        transform: none;
+        align-items: center;
+        text-align: center;
+        margin: 20px 0;
+    }
+    
+    .benefit-point {
+        max-width: 100%;
+        margin: 10px 0;
+    }
+    
+    .benefit-point::before {
+        display: none;
+    }
+    
+    .central-section {
+        flex-direction: column;
+        min-height: auto;
+    }
+    
+    .benefits-container {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+    
+    .cta-button {
+        padding: 18px 40px;
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-question {
+        font-size: 1.5rem;
+    }
+    
+    .central-circle {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .notion-cube {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .cube-face {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+    
+    .cube-face.front {
+        transform: translateZ(20px);
+    }
+    
+    .cube-face.back {
+        transform: rotateY(180deg) translateZ(20px);
+    }
+    
+    .cube-face.right {
+        transform: rotateY(90deg) translateZ(20px);
+    }
+    
+    .cube-face.left {
+        transform: rotateY(-90deg) translateZ(20px);
+    }
+    
+    .cube-face.top {
+        transform: rotateX(90deg) translateZ(20px);
+    }
+    
+    .cube-face.bottom {
+        transform: rotateX(-90deg) translateZ(20px);
+    }
+    
+    .notion-text {
+        font-size: 1.2rem;
+    }
+    
+    .agencies-text {
+        font-size: 1rem;
+    }
+    
+    .benefit-point {
+        padding: 15px;
+    }
+    
+    .benefit-text {
+        font-size: 0.9rem;
+    }
+}

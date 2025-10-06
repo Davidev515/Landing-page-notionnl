@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Depoimentos - Notion para Agências</title>
+    <link rel="stylesheet" href="notion-testimonials.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background -->
+    <div class="background-texture"></div>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Top Section - CTA -->
+        <section class="cta-section">
+            <p class="cta-text">para Android e IOS</p>
+            <button class="cta-button" id="ctaButton">
+                ADQUIRA AGORA MESMO!
+            </button>
+        </section>
+        
+        <!-- Middle Section - Testimonials -->
+        <section class="testimonials-section">
+            <h2 class="testimonials-headline">
+                Ainda tem dúvida se o <span class="highlight">Notion para Agências</span> é pra você?
+            </h2>
+            
+            <div class="testimonials-carousel">
+                <!-- Navigation Arrows -->
+                <button class="carousel-nav prev" id="prevBtn">
+                    <span>←</span>
+                </button>
+                
+                <!-- Profile Icons -->
+                <div class="profiles-container">
+                    <div class="profile-icon" data-testimonial="0">
+                        <div class="profile-avatar">👤</div>
+                    </div>
+                    <div class="profile-icon active" data-testimonial="1">
+                        <div class="profile-avatar">👤</div>
+                    </div>
+                    <div class="profile-icon" data-testimonial="2">
+                        <div class="profile-avatar">👤</div>
+                    </div>
+                    <div class="profile-icon" data-testimonial="3">
+                        <div class="profile-avatar">👤</div>
+                    </div>
+                    <div class="profile-icon" data-testimonial="4">
+                        <div class="profile-avatar">👤</div>
+                    </div>
+                </div>
+                
+                <button class="carousel-nav next" id="nextBtn">
+                    <span>→</span>
+                </button>
+            </div>
+            
+            <!-- Testimonial Content -->
+            <div class="testimonial-content">
+                <div class="testimonial-text" id="testimonialText">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, Pallentersque sit amet liber el lorem blandit vestibulum ut bibendum nulla. Cras sed tempor dolor, Nunc feugiat et erat ut mollis.
+                </div>
+                
+                <div class="testimonial-author" id="testimonialAuthor">
+                    <div class="author-name">José Augusto</div>
+                    <div class="author-function">Função</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Bottom Section - Value Proposition -->
+        <section class="value-section">
+            <h2 class="value-headline">
+                O investimento para mudar sua vida é mais acessível do que você imagina
+            </h2>
+            
+            <div class="value-cards">
+                <div class="value-card" data-delay="0.1s">
+                    <div class="card-image">
+                        <div class="laptop-mockup">
+                            <div class="laptop-screen">
+                                <div class="screen-content">
+                                    <div class="notion-logo">📦</div>
+                                    <h3>Notion para Agências</h3>
+                                    <div class="feature-list">
+                                        <div class="feature-item">✓ Dashboard Completo</div>
+                                        <div class="feature-item">✓ Gestão de Clientes</div>
+                                        <div class="feature-item">✓ Controle de Projetos</div>
+                                        <div class="feature-item">✓ Social Media</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Template Completo</h3>
+                        <p>Tudo que você precisa para gerenciar sua agência em um só lugar.</p>
+                    </div>
+                </div>
+                
+                <div class="value-card" data-delay="0.2s">
+                    <div class="card-image">
+                        <div class="mobile-mockup">
+                            <div class="mobile-screen">
+                                <div class="screen-content">
+                                    <div class="notion-logo">📦</div>
+                                    <h3>Mobile Ready</h3>
+                                    <div class="feature-list">
+                                        <div class="feature-item">✓ Acesso em qualquer lugar</div>
+                                        <div class="feature-item">✓ Sincronização automática</div>
+                                        <div class="feature-item">✓ Interface responsiva</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Acesso Mobile</h3>
+                        <p>Gerencie sua agência de qualquer lugar, a qualquer hora.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+    
+    <script src="notion-testimonials.js"></script>
+</body>
+</html>
